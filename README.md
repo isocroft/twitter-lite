@@ -10,6 +10,10 @@ A collaborative Twitter-like client: **React 18.3 · TypeScript · Vite 7 · Rea
 - **Same-page events**: react-busser source/target hooks (toasts, modals, unread badges, route changes).
 - No backend needed: with `VITE_DEV_ENV_PATCH=on` an in-browser mock answers every HTTP call.
 
+<img width="4096" height="2943" alt="Twitter-lite frontend architecture - Current frontend" src="https://github.com/user-attachments/assets/21cac719-5cc2-4c02-8d8a-00a4413c4fec" />
+
+<img width="4096" height="3664" alt="Twitter-lite frontend architecture - With Groquel backend" src="https://github.com/user-attachments/assets/e010c2bd-1b82-4d55-89fe-a7908c1a828d" />
+
 ## Quick start
 
 ```bash
