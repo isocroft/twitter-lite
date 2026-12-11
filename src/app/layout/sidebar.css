@@ -1,0 +1,383 @@
+/* =========================================================
+   SIDEBAR (fixed: no overflow, X-like sizes, accessible rail)
+   Sizes are tokens - scale them here if you want the larger look back.
+   ========================================================= */
+
+.sidebar {
+  --sidebar-width: 275px;
+  --sidebar-icon-size: 26px;
+  --sidebar-item-height: 50px;
+  --sidebar-black: #0f1419;
+  --sidebar-gray: #536471;
+  --sidebar-blue: #1d9bf0;
+  --sidebar-hover: #e7e7e8;
+
+  position: sticky;
+  top: 0;
+
+  width: var(--sidebar-width);
+  height: 100vh;
+  height: 100dvh;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  padding: 0 12px;
+
+  background: var(--color-surface, #ffffff);
+  color: var(--sidebar-black);
+}
+
+.sidebar-logo {
+  width: 50px;
+  height: 50px;
+  margin: 4px 0 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--sidebar-black);
+  border-radius: 50%;
+  transition: background-color 0.15s ease;
+}
+
+.sidebar-logo:hover {
+  background-color: var(--sidebar-hover);
+}
+
+.sidebar-logo svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+/* NAVIGATION */
+
+.sidebar-nav {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sidebar-nav-item {
+  position: relative;
+
+  width: max-content;
+  max-width: 100%;
+  height: var(--sidebar-item-height);
+
+  box-sizing: border-box;
+  padding: 0 16px 0 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  border-radius: 9999px;
+
+  color: var(--sidebar-black);
+  text-decoration: none;
+
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 400;
+
+  transition: background-color 0.15s ease;
+}
+
+.sidebar-nav-item:hover {
+  background-color: var(--sidebar-hover);
+}
+
+.sidebar-nav-item.is-active {
+  font-weight: 700;
+}
+
+.sidebar-nav-item:focus-visible,
+.sidebar-logo:focus-visible,
+.sidebar-post-button:focus-visible,
+.sidebar-profile:focus-visible {
+  outline: 3px solid var(--color-focus, #1a5fb4);
+  outline-offset: 2px;
+}
+
+.sidebar-icon {
+  position: relative;
+  width: var(--sidebar-icon-size);
+  height: var(--sidebar-icon-size);
+  flex: 0 0 var(--sidebar-icon-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sidebar-icon svg.sidebar-icon-filled,
+.sidebar-nav-item.is-active .sidebar-icon svg {
+  stroke-width: 2.4;
+}
+
+.sidebar-icon svg.sidebar-icon-filled {
+  fill: currentColor;
+  stroke: none;
+}
+
+.sidebar-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: var(--sidebar-blue);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* POST BUTTON */
+
+.sidebar-post-button {
+  width: 90%;
+  height: 52px;
+  margin-top: 16px;
+
+  border: 0;
+  border-radius: 9999px;
+
+  background: var(--sidebar-black);
+  color: #ffffff;
+
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.sidebar-post-button:hover {
+  background-color: #272c30;
+}
+
+.sidebar-post-button:active {
+  transform: scale(0.99);
+}
+
+.sidebar-post-icon {
+  display: none;
+  width: 24px;
+  height: 24px;
+}
+
+/* ACCOUNT BUTTON */
+
+.sidebar-profile {
+  width: 100%;
+  margin-top: auto;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--sidebar-black);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.sidebar-profile:hover {
+  background-color: var(--sidebar-hover);
+}
+
+.sidebar-profile-details {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.sidebar-profile-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sidebar-profile-handle {
+  color: var(--sidebar-gray);
+  font-size: 15px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sidebar-profile-menu {
+  margin-left: auto;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-logo,
+  .sidebar-nav-item,
+  .sidebar-post-button,
+  .sidebar-profile {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* Icon-only rail. Labels are hidden VISUALLY only, so links keep their accessible names. */
+@media (max-width: 1100px) {
+  .sidebar {
+    width: 88px;
+    padding: 0 12px;
+    align-items: center;
+  }
+
+  .sidebar-nav {
+    align-items: center;
+  }
+
+  .sidebar-nav-item {
+    width: 52px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .sidebar-nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .sidebar-post-button {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-post-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .sidebar-post-icon {
+    display: block;
+  }
+
+  .sidebar-profile {
+    width: 52px;
+    padding: 6px;
+    justify-content: center;
+  }
+
+  .sidebar-profile-details,
+  .sidebar-profile-menu {
+    display: none;
+  }
+}
+
+/* Phones: fixed bottom bar + floating Post button. Every destination stays reachable. */
+@media (max-width: 640px) {
+  .sidebar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+
+    width: 100%;
+    height: calc(56px + env(safe-area-inset-bottom, 0px));
+    padding: 0 0 env(safe-area-inset-bottom, 0px);
+
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    border-top: 1px solid var(--color-border, #eff3f4);
+  }
+
+  .sidebar-logo {
+    display: none;
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    height: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0;
+  }
+
+  .sidebar-nav-item {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+  }
+
+  /* floating action button above the bar */
+  .sidebar-post-button {
+    position: fixed;
+    right: 16px;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    width: 56px;
+    height: 56px;
+    background: var(--sidebar-blue);
+    box-shadow: 0 4px 12px rgba(15, 20, 25, 0.25);
+  }
+
+  /* account menu stays reachable as the last item of the bar */
+  .sidebar-profile {
+    width: 48px;
+    margin: 0 8px 0 0;
+    padding: 4px;
+  }
+}

@@ -1,0 +1,39 @@
+div[data-media-post-controls] {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.character-counter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.character-counter svg {
+  display: block;
+}
+
+.character-counter-progress {
+  transition: stroke-dashoffset 0.2s ease, stroke 0.2s ease;
+}
+
+.character-counter-number {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted, #536471);
+}
+
+.character-counter[data-tone="over"] .character-counter-number {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character-counter-progress {
+    transition: none;
+  }
+}

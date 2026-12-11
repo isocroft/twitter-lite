@@ -1,0 +1,4 @@
+twittalite.com {
+  tls internal
+  reverse_proxy localhost::5173
+}

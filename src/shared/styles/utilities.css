@@ -1,0 +1,175 @@
+/* =========================================================
+   Utility classes (from the tweet-thread stylesheet, fixed:
+   obsolete vendor-prefixed/invalid declarations removed, column-wrap works, clamps work)
+   ========================================================= */
+
+.display-block { display: block; }
+.display-inline-block { display: inline-block; }
+.display-flex { display: flex; }
+.display-inline-flex { display: inline-flex; }
+
+.flex-row,
+.flex-row-no-wrap { flex-direction: row; }
+
+.flex-row,
+.flex-column,
+.flex-row-wrap,
+.flex-column-wrap { flex-wrap: wrap; }
+
+.flex-column,
+.flex-column-wrap,
+.flex-column-no-wrap { flex-direction: column; }
+
+.flex-row-no-wrap,
+.flex-column-no-wrap { flex-wrap: nowrap; }
+
+.flex-aligned-center { align-items: center; }
+.flex-spaced-between { justify-content: space-between; }
+.flex-spaced-centric { justify-content: center; }
+.flex-spaced-around { justify-content: space-around; }
+.flex-spaced-shiftleft { justify-content: flex-start; }
+.flex-spaced-shiftright { justify-content: flex-end; }
+
+.flex-basis-100 { flex-basis: 100%; }
+
+/* `.flex-flexible`: some children flexible, others keep their natural size */
+.flex-flexible { flex: auto; }
+
+/* `.flex-flexible-varied-parts`: flexible panels with variable content */
+.flex-flexible-varied-parts {
+  min-width: max-content;
+  min-height: 0;
+  flex: 1;
+}
+
+.flex-flexible-equal-parts {
+  min-width: fit-content;
+  min-height: 0;
+  flex: 1;
+}
+
+/* fixed-width sidebars, tool panels, inspector panes */
+.flex-fixed-\[x350\] {
+  flex-basis: 21.875rem;
+  min-height: 0;
+}
+
+.flex-fixed-collapsible {
+  flex-shrink: 0;
+  flex-basis: auto;
+  min-width: 0;
+}
+
+.flex-fixed-collapsible-tweened {
+  flex-shrink: 0;
+  flex-basis: auto;
+  min-width: 0;
+  transition: flex-basis 0.3s ease, width 0.3s ease;
+}
+
+.flex-fixed-collapsible-tweened.collapsed {
+  flex-basis: 0;
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.flex-fluid {
+  min-width: 0;
+  height: auto;
+  flex: 1 1 auto;
+}
+
+/* you can add padding to this flex item and it won't expand oddly */
+.flex-fluid-\[box-sized\],
+.flex-fluid-fill-available-\[box-sized\] {
+  min-height: 0;
+  width: fit-content;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.flex-fluid-\[box-sized\] { min-width: 0; }
+.flex-fluid-fill-available-\[box-sized\] { min-width: 100%; }
+
+.flex-gap-\[x6\] { gap: 6px; }
+.flex-gap-\[x12\] { gap: 12px; }
+.flex-gap-\[x15\] { gap: 0.9375rem; }
+.flex-gap-\[x60\] { gap: 60px; }
+
+@media (max-width: 480px) {
+  .flex-gap-\[x60\] { gap: 28px; }
+}
+
+.full-width {
+  width: 100%;
+  max-width: none;
+}
+
+.full-height { height: 100%; }
+
+.top-gutter-\[x9\] { margin-top: 0.5625rem; }
+.bottom-gutter-\[x3\] { margin-bottom: 0.19rem; }
+.left-gutter-\[x20\] { margin-left: 1.25rem; }
+
+.border-boxed { box-sizing: border-box; }
+.mask-overflow { overflow: hidden; }
+.allow-overflow { overflow: auto; }
+.position-relative { position: relative; }
+.position-absolute { position: absolute; }
+.bg-transparent { background-color: transparent; }
+
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+
+.text-center { text-align: center; }
+.text-uppercase { text-transform: uppercase; }
+.text-lowercase { text-transform: lowercase; }
+.text-capitalize { text-transform: capitalize; }
+.text-indent-\[x3\] { text-indent: 0.19rem; }
+
+.text-v-aligned-center { vertical-align: middle; }
+
+/* single line with an ellipsis */
+.text-clamped-exact {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* multi-line clamps: -webkit-box + vertical orientation are required for line-clamp to work */
+.text-clamped-normal,
+.text-clamped-fitted {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.text-clamped-normal { white-space: normal; }
+.text-clamped-fitted { white-space: pre-line; }
+
+.text-clamped-fitted.mask-overflow.lines-\[x2\],
+.text-clamped-normal.mask-overflow.lines-\[x2\] { -webkit-line-clamp: 2; line-clamp: 2; }
+
+.text-clamped-fitted.mask-overflow.lines-\[x3\],
+.text-clamped-normal.mask-overflow.lines-\[x3\] { -webkit-line-clamp: 3; line-clamp: 3; }
+
+.text-clamped-fitted.mask-overflow.lines-\[x5\],
+.text-clamped-normal.mask-overflow.lines-\[x5\] { -webkit-line-clamp: 5; line-clamp: 5; }
+
+.text-branded {
+  text-transform: capitalize;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-flat-focusable] {
+  background: transparent;
+  border: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flex-fixed-collapsible-tweened { transition: none; }
+}

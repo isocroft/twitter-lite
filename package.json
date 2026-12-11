@@ -1,0 +1,46 @@
+{
+  "name": "twitter-lite",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "signaling": "node tools/dev-signaling-server.mjs"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.6.0",
+    "@rocicorp/zero": "^0.25.0",
+    "@tanstack/react-query": "^5.62.0",
+    "axios": "^1.7.9",
+    "axios-mock-adapter": "^2.1.0",
+    "comlink": "^4.4.2",
+    "react": "^18.3.1",
+    "react-busser": "^1.0.1",
+    "react-busser-headless-ui": "latest",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^5.3.4",
+    "y-indexeddb": "^9.0.12",
+    "yjs": "^13.6.20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.1",
+    "@types/node": "^25.0.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/react-router-dom": "^5.3.3",
+    "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^9.30.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "lockfile-lint": "5.0.0",
+    "sfw": "2.0.4",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.35.1",
+    "vite": "^7.0.4",
+    "vite-tsconfig-paths": "^6.1.1"
+  }
+}

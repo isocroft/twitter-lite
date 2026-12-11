@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!-- Anti-Clickjacking Protection Via JavaScript -->
+    <!-- Still, 'frame-ancestor' CSP directive + `X-Frame-Options: SAMEORIGIN` is still needed. -->
+		<style id="antiClickjack" type="text/css" nonce="E4c4WBD2t9CuYLlFsKNlUg">
+		  html[class*="js"] body,
+      html[class*="no-js"] body {
+		    opacity: 0 !important;
+		    visibility: hidden !important;
+        pointer-events: none !important;
+		  }
+		</style>
+		
+		<script type="text/javascript" nonce="E4c4WBD2t9CuYLlFsKNlUg">
+		  ;(function (win, doc) {
+		    'use strict';
+		    
+		    var styleNode = doc.getElementById('antiClickjack');
+		
+		    // @HINT: If the page is not in an iframe, show the body immediately
+		    if (win.self === win.top) {
+		      if (styleNode && styleNode.parentNode) {
+		        styleNode.parentNode.removeChild(styleNode);
+		      }
+		    } else {
+		      // @HINT: If framed, attempt to break out of the iframe
+		      try {
+		        win.top.location = win.self.location;
+		      } catch (e) {
+		        // @INFO: Failsafe if top navigation is blocked by the iframe sandbox
+		        win.console.error('Clickjacking defense: Frame busting blocked.', e);
+		      }
+		    }
+		  })(window, document);
+		</script>
+
+    <!-- Setup HTTP/2 preconnect to prioritize eager-connection over TCP for static resources (e.g. .js, .css, .jpg, .png) -->
+    <link rel="preconnect" href="https://unpkg.com" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+	  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+	  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+
+    <!-- Apple Mobile Web Metadata -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Twitter-lite">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+
+    <!-- SEE: https://jhildenbiddle.github.io/css-vars-ponyfill/#/ [Polyfill for CSS `var(...)` function for custom variables] -->
+    <!-- TODO: Remember to replace this with your own updated implementation of `css-vars-polyfill` that contains perf improvements, fixes and the `parseRuntime: true` config option -->
+    <!-- Setup Sub-Resource-Intergrity Hash: SRI 'sha-384-xxxxxxxxxxxxxxxxxxxxxxxxxxx' generated on https://srihash.org -->
+    <script src="https://cdn.jsdelivr.net/npm/css-vars-ponyfill@2" defer="defer" crossorigin="anonymous" integrity="sha384-Ag4nX+h00zp1OZ0BVkoLA/5kX2Bbmf3khB2eABoUG6wkRtOlchztMNUqvPuk0PB/" data-csp-nonce="E4c4WBD2t9CuYLlFsKNlUg"></script>
+
+   
+    <!-- Setup HTTP/2 preload to prioritize eager-loading of some JavaScript -->
+    <link rel="preload" href="https://unpkg.com/matchmedia-polyfill@0.3.2/matchMedia.js" as="script">
+    <link rel="preload" href="https://unpkg.com/matchmedia-polyfill@0.3.2/matchMedia.addListener.js" as="script">
+    
+    <title>Twitter-lite</title>
+
+    <noscript>
+      <!-- If JavaScript isn't enabled, block the entire screen with a message urging user to re-enable JavaScript -->
+      <style type="text/css">
+        body {
+          line-height: normal;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          justify-content: center;
+          height: 100vh;
+        }
+
+        body > [id="root"],
+        .app {
+          opacity: 0;
+          visibility: hidden;
+        }
+
+        body::before {
+          display: inline-block;
+          background-color: white;
+          z-index: 100;
+          width: 100%;
+          content: "Please re-enable Javascript on your browser to continue!";
+          color: black;
+          font-weight: bolder;
+          font-size: 28px;
+          text-align: center;
+        }
+      </style>
+      <!-- Keep refreshing the page every 5 seconds as long as JavaScript is disabled -->
+      <meta http-equiv="Refresh" content="5">
+    </noscript>
+
+    <!-- If the browser doesn't support link[rel=preload], use JavaScript to setup a polyfill as load CSS asynchronously -->
+    <script id="link-preload-polyfill" type="text/javascript" data-hash="'sha256-nfqxNUHyQH25sks994p99ZX7KIuoDZF+1Lhi3u0Qp1o='">
+      /*! loadCSS. [c]2017 Filament Group, Inc. MIT License */
+      !function(c){"use strict";var e=function(e,t,n,r){var o,i=c.document,a=i.createElement("link");if(t)o=t;else{var d=(i.body||i.getElementsByTagName("head")[0]).childNodes;o=d[d.length-1]}var f=i.styleSheets;if(r)for(var l in r)r.hasOwnProperty(l)&&a.setAttribute(l,r[l]);a.rel="stylesheet",a.href=e,a.media="only x",function e(t){if(i.body)return t();setTimeout(function(){e(t)})}(function(){o.parentNode.insertBefore(a,t?o:o.nextSibling)});var s=function(e){for(var t=a.href,n=f.length;n--;)if(f[n].href===t)return e();setTimeout(function(){s(e)})};function u(){a.addEventListener&&a.removeEventListener("load",u),a.media=n||"all"}return a.addEventListener&&a.addEventListener("load",u),(a.onloadcssdefined=s)(u),a};"undefined"!=typeof exports?exports.loadCSS=e:c.loadCSS=e}("undefined"!=typeof global?global:this);
+
+      /*! loadCSS. [c]2017 Filament Group, Inc. MIT License */
+      /* This file is meant as a standalone workflow for
+      - testing support for link[rel=preload]
+      - enabling async CSS loading in browsers that do not support rel=preload
+      - applying rel preload css once loaded, whether supported or not.
+      */
+      !function(n){"use strict";n.loadCSS||(n.loadCSS=function(){});var o=loadCSS.relpreload={};if(o.support=function(){var e;try{e=n.document.createElement("link").relList.supports("preload")}catch(t){e=!1}return function(){return e}}(),o.bindMediaToggle=function(t){var e=t.media||"all";function a(){t.addEventListener?t.removeEventListener("load",a):t.attachEvent&&t.detachEvent("onload",a),t.setAttribute("onload",null),t.media=e}t.addEventListener?t.addEventListener("load",a):t.attachEvent&&t.attachEvent("onload",a),setTimeout(function(){t.rel="stylesheet",t.media="only x"}),setTimeout(a,3e3)},o.poly=function(){if(!o.support())for(var t=n.document.getElementsByTagName("link"),e=0;e<t.length;e++){var a=t[e];"preload"!==a.rel||"style"!==a.getAttribute("as")||a.getAttribute("data-loadcss")||(a.setAttribute("data-loadcss",!0),o.bindMediaToggle(a))}},!o.support()){o.poly();var t=n.setInterval(o.poly,500);n.addEventListener?n.addEventListener("load",function(){o.poly(),n.clearInterval(t)}):n.attachEvent&&n.attachEvent("onload",function(){o.poly(),n.clearInterval(t)})}"undefined"!=typeof exports?exports.loadCSS=loadCSS:n.loadCSS=loadCSS}("undefined"!=typeof global?global:this);
+    </script>
+
+    <!-- Polyfill for CSS property: 'scroll-margin-top-polyfill' -->
+    <script id="scroll-margin-top-polyfill" type="text/javascript" nonce="E4c4WBD2t9CuYLlFsKNlUg">
+      (function (win, doc) {
+        const browserDoesSupportCSS_ScrollMarginTop = win.CSS.supports(
+          "scroll-margin-top",
+          "10px"
+        );
+        const browserDoesSupportCSS_ScrollBehavior = win.CSS.supports(
+          "scroll-behavior",
+          "smooth"
+        );
+
+        /* @NOTE: Simple helper to report if a DOM elements' bounding rectangle is partially within the viewport */
+        function isElementPartiallyOrWhollyWithinViewport_YAxis(element) {
+          const rect = element.getBoundingClientRect();
+
+          const minimumYFrame = 0;
+          const minimumXFrame = 0;
+          const maximumYFrame =
+            window.innerHeight || document.documentElement.clientHeight;
+          const maximumXFrame =
+            window.innerWidth || document.documentElement.clientWidth;
+
+          return (
+            rect.top >= minimumYFrame &&
+            rect.left >= minimumXFrame &&
+            rect.bottom <= maximumYFrame &&
+            rect.right <= maximumXFrame &&
+            !(
+              rect.bottom <= minimumYFrame ||
+              rect.right <= minimumXFrame ||
+              rect.y > maximumYFrame ||
+              rect.x > maximumXFrame
+            )
+          );
+        }
+
+        /* @NOTE: Simple helper to add scroll margin offset to a single DOM Node */
+        function addScrollMarginOffset(
+          element,
+          lastKnownScrollY,
+          scrollMarginTopValue
+        ) {
+          if (element !== null) {
+            /* @HINT: (distance from viewport in the Y axis + how much the page has scroll) - the scroll margin top value */
+            const elementYPosition =
+              element.getBoundingClientRect().top +
+              lastKnownScrollY -
+              scrollMarginTopValue;
+
+            if (!browserDoesSupportCSS_ScrollBehavior) {
+              win.scroll(0, elementYPosition);
+            } else {
+              win.scrollTo({
+                top: elementYPosition,
+                behavior: "smooth",
+              });
+            }
+          }
+        }
+
+        /* @NOTE: Simple helper function to check when an array or object lietral is empty */
+        function isEmpty(objectValue) {
+          if (!objectValue || typeof objectValue !== "object") {
+            return true;
+          }
+
+          for (const prop in objectValue) {
+            if (win.Object.prototype.hasOwnProperty.call(objectValue, prop)) {
+              return false;
+            }
+          }
+          return win.JSON.stringify(objectValue) === win.JSON.stringify({});
+        }
+
+        /* @NOTE: Simple helper to add scroll margin offset to multiple DOM Nodes */
+        function adjustForTopSideScrollMargin(
+          lastKnownScrollY,
+          listOfScrollMarginTop,
+          listOfTargets
+        ) {
+          listOfTargets.forEach((target, index) => {
+            addScrollMarginOffset(
+              target,
+              lastKnownScrollY,
+              listOfScrollMarginTop[index]
+            );
+          });
+        }
+
+        function polyfillScrollMarginTop() {
+          /* @HINT: Only execute polyfill script if browser doesn't support `scroll-margin-top` CSS property */
+          if (!browserDoesSupportCSS_ScrollMarginTop) {
+            /* @NOTE: Get all stylesheets attached to the current web page from everywhere (e.g. STYLE tags, LINK tags */
+            const stylesheets = win.Array.from(doc.styleSheets);
+            /* @INFO Maybe using the PostCSS parser output (AST) might be a better alternative for better performance than this 👇🏾 */
+            /* @TODO: << undecided >> 😬 */
+
+            /* @HINT: Extract all CSS rulesets in all stylesheets attached to the current web page */
+            /* @CHECK: What is a CSS ruleset ? | https://www.geeksforgeeks.org/what-is-css-ruleset/ */
+            const allCssRulesets = stylesheets.flatMap((stylesheet) => [
+              ...stylesheet.cssRules,
+            ]);
+
+            /* @HINT: Pack all CSS rulesets containing `scroll-margin-top` CSS property into an object literal */
+            const allCssRulesetsContaining_scroll_margin_top = allCssRulesets
+              .filter((ruleSet) => {
+                const ruleSetSelectorText = ruleSet.selectorText || "";
+                const ruleSetProperties = ruleSet.style
+                  ? win.Array.from(ruleSet.style)
+                  : [];
+                return (
+                  (ruleSetSelectorText.includes("[id=") ||
+                    ruleSetSelectorText.includes("#")) &&
+                  ruleSetProperties.includes("scroll-margin-top")
+                );
+              })
+              .reduce((objectLiteral, currentRuleset) => {
+                const cssSelector = currentRuleset.selectorText;
+                const cssDefinition = currentRuleset.cssText;
+
+                objectLiteral[cssSelector] = cssDefinition
+                  .replace(cssSelector, "")
+                  .trim();
+                return objectLiteral;
+              }, {});
+            /* @NOTE: The `scroll-margin-top` CSS property can have a unit of `rem` so this function helps convert it to a `px` value */
+            const convertScrollMarginTopInPixels = (
+              value,
+              baseFontSize = "16px",
+              unit = "px"
+            ) => {
+              if (unit === "rem") {
+                return win.parseInt(baseFontSize) * win.parseInt(value);
+              }
+              return win.parseInt(value);
+            };
+
+            if (isEmpty(allCssRulesetsContaining_scroll_margin_top)) {
+              /* @HINT: Nothing more to do here cos there are no styles to polyfill */
+              return;
+            }
+
+            /* Get all selectors for the CSS rulesets that contains `scroll-margin-top` into an array */
+            const allRuleSetsCssSelectors = win.Object.keys(
+              allCssRulesetsContaining_scroll_margin_top
+            );
+
+            /* @NOTE: We need to get the base font-size browser setting if the `_unit` is `rem` and not `px` to calculate in pixels */
+            const htmlTagStyle = win.getComputedStyle(doc.documentElement);
+
+            /* @HINT: Filter out all anchor tags that don't relate to our CSS rulsets with a CSS definition for `scroll-margin-top` */
+            win.Array.from(doc.querySelectorAll('a[href^="#"]'))
+              .filter((anchor) => {
+                const fragmentTarget = anchor.getAttribute("href");
+                return allRuleSetsCssSelectors
+                  .join(", ")
+                  .includes(fragmentTarget);
+              })
+              .forEach((anchor) => {
+                /* @HINT: Set a `click` event handler on each anchor that passed the filter */
+                anchor.addEventListener("click", function (e) {
+                  e.preventDefault();
+
+                  const defaultStickyHeader_BannerOffsetInPixels = 10;
+
+                  const fragmentTarget = e.currentTarget.getAttribute("href");
+                  /* @HINT: Get the target element which the `scroll-margin-top` CSS property applies to */
+                  const targetElement = document.querySelector(
+                    e.currentTarget.getAttribute("href")
+                  );
+                  /* @HINT: Locate CSS selector based on the element this anchor links to on the web page */
+                  const currentSelectorText =
+                    allRuleSetsCssSelectors.find((cssSelector) => {
+                      return cssSelector.includes(fragmentTarget);
+                    }) || "_";
+                  /* @HINT: Extract the value set for the `scroll-margin-top` CSS property for each CSS selector + CSS ruleset */
+                  const [, offsetValue] =
+                    currentSelectorText === "_" && targetElement !== null
+                      ? [
+                          null,
+                          win.getComputedStyle(targetElement)[
+                            "scroll-margin-top"
+                          ] || `${defaultStickyHeader_BannerOffsetInPixels}px`,
+                        ]
+                      : allCssRulesetsContaining_scroll_margin_top[
+                          currentSelectorText
+                        ].match(/scroll-margin-top\s*\:\s*([^\s]+)\s*\;/gm) || [
+                          null,
+                          `${defaultStickyHeader_BannerOffsetInPixels}px`,
+                        ];
+
+                  /* @HINT: Deal with possible non-numeric values for the `scroll-margin-top` CSS property */
+                  const normalizedOffsetValue =
+                    offsetValue === "unset" || offsetValue === "initial"
+                      ? "0px"
+                      : offsetValue;
+
+                  /* @HINT: Detect the unit of the `scroll-margin-top` css rule definition */
+                  const [, _unit] = normalizedOffsetValue.split(/\d+/);
+
+                  /* @HINT:  Extract the value to be used to execute `scroll-margin-top` */
+                  const scrollMarginTopValue = convertScrollMarginTopInPixels(
+                    normalizedOffsetValue,
+                    htmlTagStyle["font-size"],
+                    _unit === "" ? "px" : _unit
+                  );
+
+                  /* @HINT:Add the `scroll-margin-top` offset on the `targetElement` */
+                  addScrollMarginOffset(
+                    targetElement,
+                    win.scrollY,
+                    scrollMarginTopValue
+                  );
+                });
+              });
+
+            /* @HINT: We need to deal with other occssions where `scroll-margin-top` can be used */
+            const allOtherCssRulesetsContaining_scroll_margin_top =
+              allCssRulesets
+                .filter((ruleSet) => {
+                  const ruleSetProperties = Array.from(ruleSet.style);
+                  return (
+                    !(
+                      ruleSet.selectorText.includes("[id=") ||
+                      ruleSet.selectorText.includes("#")
+                    ) && ruleSetProperties.includes("scroll-margin-top")
+                  );
+                })
+                .reduce((objectLiteral, currentRuleset) => {
+                  const cssSelector = currentRuleset.selectorText;
+                  const cssDefinition = currentRuleset.cssText;
+
+                  objectLiteral[cssSelector] = cssDefinition
+                    .replace(cssSelector, "")
+                    .trim();
+                  return objectLiteral;
+                }, {});
+
+            if (isEmpty(allOtherCssRulesetsContaining_scroll_margin_top)) {
+              /* @HINT: Nothing more to do here cos there are no styles to polyfill */
+              return;
+            }
+
+            /* Get all other targets that relate to the `scroll-margin-top` CSS property into an array */
+            const allOtherScrollMarginTopTargets = win.Object.keys(
+              allOtherCssRulesetsContaining_scroll_margin_top
+            ).flatMap((selectorText) => {
+              return win.Array.from(doc.querySelectorAll(selectorText));
+            });
+
+            let lastKnownScrollYPosition = win.scrollY;
+            let ticking = false;
+            let requestId = null;
+
+            doc.addEventListener("scroll", function (e) {
+              lastKnownScrollYPosition = win.scrollY;
+
+              /* @HINT: Execute only when the bubbling phase for `scroll` event delegation is over */
+              if (!ticking) {
+                const applyScrollMarginOnTopSide = () => {
+                  executing = true;
+                  const filteredTargets = allOtherScrollMarginTopTargets.filter(
+                    (target) => {
+                      return (
+                        isElementPartiallyOrWhollyWithinViewport_YAxis(
+                          target
+                        ) && target.getBoundingClientRect().top <= 0
+                      );
+                    }
+                  );
+                  adjustForTopSideScrollMargin(
+                    lastKnownScrollYPosition,
+                    filteredTargets
+                      .map((target) => {
+                        const style = win.getComputedStyle(target);
+                        return style["scroll-margin-top"] || "0px";
+                      })
+                      .map((offsetValue) => {
+                        /* @HINT: Deal with possible non-numeric values for the `scroll-margin-top` CSS property */
+                        const normalizedOffsetValue =
+                          offsetValue === "unset" || offsetValue === "initial"
+                            ? "0px"
+                            : offsetValue;
+
+                        /* @HINT: Detect the unit of the `scroll-margin-top` css rule definition */
+                        const [, _unit] = normalizedOffsetValue.split(/\d+/);
+
+                        /* @HINT:  Extract the value to be used to execute `scroll-margin-top` */
+                        return convertScrollMarginTopInPixels(
+                          normalizedOffsetValue,
+                          htmlTagStyle["font-size"],
+                          _unit === "" ? "px" : _unit
+                        );
+                      }),
+                    filteredTargets
+                  );
+                  ticking = false;
+                  requestId = null;
+                };
+
+                if (requestId !== null) {
+                  typeof win.requestAnimationFrame === "function"
+                    ? win.cancelAnimationFrame(requestId)
+                    : win.clearTimeout(requestId);
+                }
+
+                requestId =
+                  typeof win.requestAnimationFrame === "function"
+                    ? win.requestAnimationFrame(applyScrollMarginOnTopSide)
+                    : win.setTimeout(applyScrollMarginOnTopSide, 0);
+                ticking = true;
+              }
+            });
+          }
+        }
+      })(window, document);
+    </script>
+
+    <!-- Setup Sub-Resource-Intergrity Hash: SRI 'sha-384-xxxxxxxxxxxxxxxxxxxxxxxxxxx' generated on https://srihash.org -->
+	  <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/isocroft/browsengine@0.3.0/dist/browsengine.min.js" async="async" crossorigin="anonymous" integrity="sha384-cjxBBQk4pZULVb1laOhpF5n3HKCyom/JIBsTtZb9Vygz0FFFkZxEtEtzcf4wL6qy" data-csp-nonce="E4c4WBD2t9CuYLlFsKNlUg"></script>
+  
+    <!-- Shim <dialog> HTML tag for older browsers -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/GoogleChrome/dialog-polyfill@0.5.6/dist/dialog-polyfill.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/GoogleChrome/dialog-polyfill@0.5.6/dist/dialog-polyfill.js" crossorigin="anonymous" integrity="sha384-++7EciGMY2zTNw7TftjiEqy3fF/MDffW3iDsT1LP9A98G8LzX48m8FRgdJ7J+o7j"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script crossorigin="anonymous" src="https://unpkg.com/react-scan/dist/auto.global.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

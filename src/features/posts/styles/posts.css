@@ -1,0 +1,289 @@
+/* =========================================================
+   Posts / thread (from the tweet-thread stylesheet, fixed)
+   ========================================================= */
+
+.tweet-thread-container {
+  width: 100%;
+}
+
+.tweet-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tweet-thread-container .tweet-box {
+  padding: 12px 16px;
+}
+
+.tweet-repost-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 16px 0 44px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.tweet-repost-label svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.tweet-repost-label a {
+  color: inherit;
+}
+
+.tweet-thread-container .avatar-photo-box-wrapper {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+}
+
+/* Vertical reply lines */
+.tweet-thread-container .avatar-photo-box-wrapper::before,
+.tweet-thread-container .avatar-photo-box-wrapper::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background: var(--color-border-strong-soft);
+  transform: translateX(-50%);
+  display: none;
+}
+
+.tweet-thread-container .is-reply .avatar-photo-box-wrapper::before {
+  display: block;
+  top: -100%;
+}
+
+.tweet-thread-container .has-reply .avatar-photo-box-wrapper::after {
+  display: block;
+  bottom: -100%;
+}
+
+.tweet-box {
+  cursor: pointer;
+}
+
+.tweet-box:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.tweet-box.is-focused {
+  cursor: default;
+}
+
+.tweet-box.is-focused:hover {
+  background-color: transparent;
+}
+
+/* @INFO: options stay in the layout (focusable, readable by screen readers); only their opacity changes */
+.tweet-box-options {
+  display: inline-flex;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.tweet-box:hover .tweet-box-options,
+.tweet-box:focus-within .tweet-box-options {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .tweet-box-options {
+    opacity: 1;
+  }
+}
+
+.avatar-photo-box {
+  display: inline-flex;
+  border-radius: 50%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.tweet-box-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.meta {
+  font-size: 15px;
+}
+
+.tweet-box-bio {
+  min-width: 0;
+}
+
+.tweet-owner-name {
+  font-weight: 700;
+}
+
+.tweet-owner-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tweet-owner-name a:hover,
+.tweet-owner-tweeted-since:hover {
+  text-decoration: underline;
+}
+
+.tweet-owner-handle,
+.tweet-owner-tweeted-since {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.tweet-box-menu {
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.tweet-box-text {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  margin-top: 2px;
+}
+
+.tweet-box-text p {
+  margin: 0;
+}
+
+.tweet-text-focused {
+  font-size: 18px;
+  white-space: pre-wrap;
+}
+
+.post-link {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.post-link:hover {
+  text-decoration: underline;
+}
+
+.tweet-quote {
+  display: block;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tweet-quote-author {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.tweet-quote-text {
+  display: block;
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+.tweet-box-actions {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+}
+
+.box-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.box-action svg {
+  width: 1.25em;
+  height: 1.25em;
+  fill: currentColor;
+}
+
+.box-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.box-action-replies:hover,
+.box-action-replies:focus-visible {
+  color: #0b63b6;
+  background-color: rgba(29, 155, 240, 0.12);
+}
+
+.box-action-retweets:hover,
+.box-action-retweets:focus-visible {
+  color: #007a50;
+  background-color: rgba(0, 186, 124, 0.12);
+}
+
+.box-action-likes:hover,
+.box-action-likes:focus-visible,
+.box-action-likes[data-active] {
+  color: #c0145f;
+}
+
+.box-action-likes:hover,
+.box-action-likes:focus-visible {
+  background-color: rgba(249, 24, 128, 0.12);
+}
+
+/* @INFO: the 5-line clamp needs a -webkit-box with vertical orientation */
+.text-clamped-normal.mask-overflow.lines-\[x5\] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+  white-space: normal;
+}
+
+/* =========================================================
+   Composer
+   ========================================================= */
+
+.post-composer {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.post-composer-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.post-composer-context {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.post-composer-context .handle {
+  color: var(--color-link);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tweet-box-options {
+    transition: none;
+  }
+}

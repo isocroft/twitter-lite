@@ -1,0 +1,31 @@
+{
+    "duplicates": {
+        "ignoredClones": []
+    },
+    "rules": {
+        "unused-dev-dependencies": "error",
+        "test-only-dependencies": "error",
+        "boundary-violation": "warn"
+    },
+    "boundaries": {
+      "zones": [
+        { "name": "profile", "patterns": ["src/features/profile/**"] },
+        { "name": "auth", "patterns": ["src/features/auth/**"] },
+        { "name": "live-queries", "patterns": ["src/features/live-queries/**"] },
+        { "name": "realtime", "patterns": ["src/features/realtime/**"] },
+        { "name": "posts", "patterns": ["src/features/posts/**"] },
+        { "name": "shared", "patterns": ["src/shared/lib/**", "src/shared/types/**", "src/shared/ui/**", "src/shared/config/**"] },
+        { "name": "shared#ui", "patterns": ["src/shared/ui/**"] },
+        { "name": "shared#lib", "patterns": ["src/shared/lib/**"] },
+        { "name": "shared#types", "patterns": ["src/shared/types/**"] }
+      ],
+      "rules": [
+        { "from": "profile", "allow": ["auth", "realtime", "live-queries", "posts", "shared"] },
+        { "from": "auth", "allow": ["shared"] },
+        { "from": "live-queries", "allow": ["shared"] },
+        { "from": "realtime", "allow": ["shared"] },
+        { "from": "posts", "allow": ["auth", "realtime", "live-queries", "shared"] },
+        { "from": "shared", "allow": ["shared#ui", "shared#types", "shared#lib"] }
+      ]
+    }
+}

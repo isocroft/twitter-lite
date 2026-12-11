@@ -1,0 +1,116 @@
+/* Content-Editable */
+
+.modalEditor.box_Size {
+  min-height: 96px;
+  max-height: 720px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden auto;
+}
+
+/* @INFO: the editor itself has no outline, so this ring is the focus cue - it must have >= 3:1 contrast */
+.modalEditor.richTextInput-root:focus-within {
+	outline: 3px solid var(--color-focus, #1a5fb4);
+	outline-offset: 2px;
+}
+
+.modalEditor.richTextInput-root,
+.Editor-root {
+	border-radius: 8px;
+}
+
+.Editor-root {
+  width: 100%;
+  position: relative;
+  padding: 5px;
+  box-sizing: border-box;
+  border: 2px solid var(--color-border-strong, #536471);
+  /* @INFO: min-height lives here only (border-box), so the box really is 96px tall */
+  min-height: 96px;
+  text-align: initial;
+}
+
+.Editor-root:focus-within {
+	border-color: var(--color-focus, #1a5fb4);
+}
+
+/* @INFO: the hint stays visible while the empty editor has focus; it only goes once there is text */
+.Editor-root[data-editor-dirty] .public-EditorPlaceholder-root {
+	display: none;
+}
+
+.public-Editor-content {
+	isolation: isolate;
+  min-height: 80px;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.public-EditorPlaceholder-inner {
+	white-space: pre-wrap;
+}
+
+.public-StyleDefault-ltr {
+  direction: ltr;
+  text-align: left;
+}
+
+/* @INFO: right-to-left scripts (Arabic, Hebrew, ...) */
+.public-StyleDefault-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+.public-StyleDefault-block {
+  overflow: hidden;
+  padding-bottom: 2px;
+  padding-top: 2px;
+  position: relative;
+  white-space: pre-wrap;
+}
+
+.Editor-editorContainer {
+  background-color: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+.modalEditor .public-EditorPlaceholder-root {
+  color: var(--color-text-muted, #536471);
+}
+
+.public-EditorPlaceholder-root {
+  padding-bottom: 2px;
+  padding-top: 2px;
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.public-EditorPlaceholder-inner {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.richTextInput-root {
+  font-size: inherit;
+  color: inherit;
+  font-weight: inherit;
+  padding: 0px;
+  box-sizing: border-box;
+  text-align: inherit;
+  border-width: 0px;
+  background-color: transparent;
+}
+
+.public-Editor-content a {
+  color: var(--color-link, #0b63b6);
+}
+
+.public-Editor-content [data-trend-tag] {
+  color: var(--color-link, #0b63b6);
+  font-weight: 600;
+}

@@ -1,0 +1,73 @@
+.app-shell {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-main {
+  width: 600px;
+  max-width: 100%;
+  min-width: 0;
+  border-left: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-main:focus {
+  outline: none;
+}
+
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 53px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.page-header-actions {
+  margin-left: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -40px;
+  z-index: 1000;
+  padding: 8px 12px;
+  background: var(--color-text);
+  color: #fff;
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+@media (max-width: 1000px) {
+  .timeline-insights-container {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-main {
+    border: 0;
+    /* @INFO: room for the fixed bottom navigation bar */
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+}
