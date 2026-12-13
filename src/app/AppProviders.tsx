@@ -23,7 +23,7 @@ function LiveQueriesBridge({ children }: { children: ReactNode }) {
     try {
       token = getFromStorage(tokenStorageKeys.TOKEN_KEYNAME, null);
     } catch {
-      token = getFromStorage(tokenStorageKeys.TOKEN_KEYNAME);
+      token = null;
     }
     void liveQueryWorker().init({ userId: profile?.id ?? '', authToken: token, zeroCacheUrl: ZERO_CACHE_URL });
   }, [profile?.id, tokenStorageKeys.TOKEN_KEYNAME]);
