@@ -1,9 +1,9 @@
 import { forwardRef, useEffect, useId, useImperativeHandle, useLayoutEffect, useRef } from 'react';
 
-import { EMPTY_EDITOR_HTML, attachRichTextEditor, getEditorText } from './richTextEditor';
+import { EMPTY_EDITOR_HTML, attachRichTextEditor, getEditorText } from './richTextEditorUtils';
 import './rich-text-editor.css';
 
-import type { RichTextEditorHandle } from './richTextEditor';
+import type { RichTextEditorHandle } from './richTextEditorUtils';
 
 export type RichTextEditorRef = {
   focus: () => void;
